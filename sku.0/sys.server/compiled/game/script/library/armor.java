@@ -647,6 +647,11 @@ public class armor extends script.base_script
     }
     public static boolean isArmorCertified(obj_id player, obj_id armorPiece) throws InterruptedException
     {
+        // GHOSTS-JEDI-ARMOR: jedi may wear armor in the Ghosts hybrid design.
+        if (isIdValid(player) && (hasSkill(player, "force_title_jedi_novice") || hasSkill(player, "force_title_jedi_rank_01")))
+        {
+            return true;
+        }
         if (!isValidArmor(armorPiece))
         {
             return true;

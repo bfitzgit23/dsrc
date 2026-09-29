@@ -475,6 +475,22 @@ public class jedi extends script.base_script
             regenPenalty = 1;
         }
         regenRate /= regenPenalty;
+        // Ghosts: baseline force pool for awakened Force Sensitives. The
+        // PreCU-hybrid FS branch skills carry no jedi_force_power_max mod, so
+        // without this floor the pool computes to zero and the Force bar
+        // never appears. Tuned 2026-09: 3000 pool / 10 regen so freshly
+        // awakened Jedi feel powerful from the start (raise freely).
+        if (getJediState(player) >= JEDI_STATE_FORCE_SENSITIVE)
+        {
+            if (maxPower < 3000)
+            {
+                maxPower += 3000;
+            }
+            if (regenRate < 10.0f)
+            {
+                regenRate = 10.0f;
+            }
+        }
         setMaxForcePower(player, maxPower);
         setForcePowerRegenRate(player, regenRate);
         return;
@@ -723,11 +739,6 @@ public class jedi extends script.base_script
         {
             return false;
         }
-        if (utils.getIntScriptVar(player, armor.SCRIPTVAR_ARMOR_COUNT) > 0)
-        {
-            sendSystemMessage(player, new string_id("jedi_spam", "not_with_armor"));
-            return false;
-        }
         if (!rankTwo && buff.hasBuff(player, higherBuffName))
         {
             sendSystemMessage(player, new string_id("jedi_spam", "force_buff_present"));
@@ -818,11 +829,6 @@ public class jedi extends script.base_script
         if (pet_lib.isMounted(player))
         {
             sendSystemMessage(player, new string_id("error_message", "survey_on_mount"));
-            return false;
-        }
-        if (utils.getIntScriptVar(player, armor.SCRIPTVAR_ARMOR_COUNT) > 0)
-        {
-            sendSystemMessage(player, new string_id("jedi_spam", "not_with_armor"));
             return false;
         }
         if (!rankTwo && buff.hasBuff(player, PRECU_FORCE_SPEED_2_BUFF))
@@ -1026,12 +1032,6 @@ public class jedi extends script.base_script
     }
     public static boolean doBuffAction(obj_id self, obj_id target, String actionName) throws InterruptedException
     {
-        int armorCount = utils.getIntScriptVar(self, armor.SCRIPTVAR_ARMOR_COUNT);
-        if (armorCount > 0)
-        {
-            sendSystemMessage(self, new string_id("jedi_spam", "not_with_armor"));
-            return false;
-        }
         if (buff.isParalyzed(self))
         {
             return false;
@@ -1091,12 +1091,6 @@ public class jedi extends script.base_script
     }
     public static boolean doForceRun(obj_id self, obj_id target, String actionName) throws InterruptedException
     {
-        int armorCount = utils.getIntScriptVar(self, armor.SCRIPTVAR_ARMOR_COUNT);
-        if (armorCount > 0)
-        {
-            sendSystemMessage(self, new string_id("jedi_spam", "not_with_armor"));
-            return false;
-        }
         actionName = combat.getBestAction(self, actionName);
         dictionary actionData = dataTableGetRow(JEDI_ACTIONS_FILE, actionName);
         if (actionData == null)
@@ -1193,12 +1187,6 @@ public class jedi extends script.base_script
     }
     public static boolean transferForce(obj_id self, obj_id target, String actionName) throws InterruptedException
     {
-        int armorCount = utils.getIntScriptVar(self, armor.SCRIPTVAR_ARMOR_COUNT);
-        if (armorCount > 0)
-        {
-            sendSystemMessage(self, new string_id("jedi_spam", "not_with_armor"));
-            return false;
-        }
         if (buff.isParalyzed(self))
         {
             return false;
@@ -1260,12 +1248,6 @@ public class jedi extends script.base_script
     }
     public static boolean channelForce(obj_id self, obj_id target, String actionName) throws InterruptedException
     {
-        int armorCount = utils.getIntScriptVar(self, armor.SCRIPTVAR_ARMOR_COUNT);
-        if (armorCount > 0)
-        {
-            sendSystemMessage(self, new string_id("jedi_spam", "not_with_armor"));
-            return false;
-        }
         if (buff.isParalyzed(self))
         {
             return false;
@@ -1329,12 +1311,6 @@ public class jedi extends script.base_script
     }
     public static boolean forceMeditate(obj_id self, String actionName) throws InterruptedException
     {
-        int armorCount = utils.getIntScriptVar(self, armor.SCRIPTVAR_ARMOR_COUNT);
-        if (armorCount > 0)
-        {
-            sendSystemMessage(self, new string_id("jedi_spam", "not_with_armor"));
-            return false;
-        }
         if (buff.isParalyzed(self))
         {
             return false;
@@ -2651,7 +2627,8 @@ public class jedi extends script.base_script
     public static boolean canTuneLightsaberCrystal(obj_id player) throws InterruptedException
     {
         return isIdValid(player) &&
-            hasSkill(player, "force_title_jedi_rank_01");
+            (hasSkill(player, "force_title_jedi_novice") ||
+                hasSkill(player, "force_title_jedi_rank_01"));
     }
     public static boolean hasAnyUltraCloak(obj_id player) throws InterruptedException
     {

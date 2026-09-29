@@ -308,11 +308,6 @@ public class jedi_base extends script.base_script
             sendSystemMessage(player, new string_id("error_message", "survey_on_mount"));
             return false;
         }
-        if (utils.getIntScriptVar(player, armor.SCRIPTVAR_ARMOR_COUNT) > 0)
-        {
-            sendSystemMessage(player, new string_id("jedi_spam", "not_with_armor"));
-            return false;
-        }
         if (buff.isParalyzed(player))
         {
             return false;
@@ -672,12 +667,6 @@ public class jedi_base extends script.base_script
     {
         int intCommand = getStringCrc(strCommand);
         strCommand = combat.getBestAction(self, strCommand);
-        int armorCount = utils.getIntScriptVar(self, armor.SCRIPTVAR_ARMOR_COUNT);
-        if (armorCount > 0)
-        {
-            sendSystemMessage(self, new string_id("jedi_spam", "not_with_armor"));
-            return false;
-        }
         if (buff.isParalyzed(self))
         {
             return false;

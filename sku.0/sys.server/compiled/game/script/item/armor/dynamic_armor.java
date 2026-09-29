@@ -7,6 +7,7 @@ import script.library.utils;
 import script.obj_id;
 import script.string_id;
 
+// GHOSTS-JEDI-ARMOR: jedi exempt from wear_all_armor gate
 public class dynamic_armor extends script.base_script
 {
     public dynamic_armor()
@@ -76,7 +77,7 @@ public class dynamic_armor extends script.base_script
             if (hasObjVar(self, "armor.fake_armor"))
             {
                 int ohMyGOT = getGameObjectType(self);
-                if (!hasCommand(transferer, "wear_all_armor") && isGameObjectTypeOf(ohMyGOT, GOT_armor))
+                if (!hasCommand(transferer, "wear_all_armor") && !(hasSkill(transferer, "force_title_jedi_novice") || hasSkill(transferer, "force_title_jedi_rank_01")) && isGameObjectTypeOf(ohMyGOT, GOT_armor))
                 {
                     sendSystemMessage(transferer, SID_ITEM_NOT_ENOUGH_SKILL);
                     canTransfer = false;
