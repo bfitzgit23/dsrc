@@ -53,6 +53,7 @@ public class force_shrine extends script.base_script
                     sendSystemMessage(player, SHOW_RESPECT);
                     return SCRIPT_CONTINUE;
                 }
+                jedi_path_evolve.onShrineVisit(player, getCurrentSceneName());
                 jedi_trials.giveGenericForceShrineMessage(player);
             }
             if (item == menu_info_types.SERVER_MENU5)

@@ -61,6 +61,7 @@ public class badge extends script.base_script
         {
             checkBadgeCount(player);
         }
+        jedi_path_evolve.onBadgeGranted(player, badge);
         return true;
     }
     public static boolean[] grantBadge(obj_id[] players, String badge) throws InterruptedException

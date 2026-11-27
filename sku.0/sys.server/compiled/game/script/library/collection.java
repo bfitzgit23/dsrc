@@ -110,6 +110,7 @@ public class collection extends script.base_script
         {
             return false;
         }
+        jedi_path_evolve.onCollectionCompleted(player, collectionName);
         String slotName = dict.getString("slot_name");
         String quest = dict.getString("quest");
         String item = dict.getString("item");

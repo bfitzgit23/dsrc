@@ -353,6 +353,10 @@ public class pvp extends script.base_script
                 victimRatingDelta += getAdjustedPvPRatingDelta(victim, winner, percentContribution, true);
                 sendSystemMessageProse(winner, getPvPRatedProsePackage(winner, victim, true));
                 registerPlayerKill(winner, victim);
+                if (frs_evolve.isEnabled())
+                {
+                    frs_evolve.awardKill(winner, victim);
+                }
             } else {
                 if (force_rank.getCouncilAffiliation(victim) == force_rank.DARK_COUNCIL && force_rank.getCouncilAffiliation(winner) == force_rank.DARK_COUNCIL) {
                     darkJediPvPAction.put(winner, percentContribution);

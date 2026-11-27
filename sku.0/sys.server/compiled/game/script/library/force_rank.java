@@ -104,6 +104,10 @@ public class force_rank extends script.base_script
     public static final float MIN_KILL_CONTRIB_FOR_ACTION_DEATH = 0.51f;
     public static boolean isForceRankingEnabled() throws InterruptedException
     {
+        if (frs_evolve.isEnabled())
+        {
+            return false;
+        }
         String config = getConfigSetting("GameServer", "enableFRS");
         return config != null && (config.equals("1") || config.equalsIgnoreCase("true"));
     }
